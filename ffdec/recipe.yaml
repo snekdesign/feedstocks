@@ -1,6 +1,6 @@
 context:
-  version: 26.2.1
-  sha256: 0333b56998a55bd83f4e0deb678a811fcdc45607582b4f5dd438309c8c3ad5ce
+  version: 26.6.0
+  sha256: 91ca988d223ba111e0c73b70b2c4929e1d042083cae9c5be13bf605c5f5c2615
 
 package:
   name: ffdec
