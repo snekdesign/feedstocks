@@ -14,17 +14,17 @@ context:
   # https://open-vsx.org/api/whoami730/cython-enhanced/latest/file/sha256
   cython_sha256: 423715d7efbac30a5db53eb0eb64afe08b9ec7d462613b3622b96ccec3bfa54b
   # https://open-vsx.org/api/charliermarsh/ruff/win32-x64/versions?size=1
-  ruff_version: 2026.92.0
+  ruff_version: 2026.100.0
   # https://open-vsx.org/api/charliermarsh/ruff/win32-x64/latest/file/sha256
-  ruff_sha256: 001c4d2354d10931136b2a2cbb64232dc36e8b5ca4a37aea4cdea87479a5f02c
+  ruff_sha256: b0f2d1460ce86d4bb8919a899d4ab842527f0da08e327d79be07e1d4c214e526
   # https://open-vsx.org/api/tombi-toml/tombi/win32-x64/versions?size=1
-  toml_version: 1.9.8
+  toml_version: 1.12.0
   # https://open-vsx.org/api/tombi-toml/tombi/win32-x64/latest/file/sha256
-  toml_sha256: 2c9988f6bdddcfe1a8d4753b7aec16f7751d22c552351333fd5bcba9bdbceef2
+  toml_sha256: ba87a642a584fe7eceae6e08bced1e2ee20cb0fe81251e142f919f3a95816e18
   # https://open-vsx.org/api/zensical/zensical-studio/versions?size=1
-  zensical_version: 0.2.20
+  zensical_version: 0.3.5
   # https://open-vsx.org/api/zensical/zensical-studio/latest/file/sha256
-  zensical_sha256: a99cac9ad2e7c893e931364c58d2343420ca2909b6722c96c32958f85ed44b8f
+  zensical_sha256: 306710412a0ac8d9d07bebfc09b0d50adb6560464717facf50b2a71183b90cb2
 
 package:
   name: vscodium
