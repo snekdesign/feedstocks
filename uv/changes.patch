@@ -8,7 +8,7 @@
 -rustflags = ["-C", "target-feature=+crt-static"]
 --- a/Cargo.toml
 +++ b/Cargo.toml
-@@ -487,6 +487,7 @@
+@@ -488,6 +488,7 @@
  codegen-units = 1
  strip = true
  lto = "fat"
@@ -18,19 +18,19 @@
 
 --- a/crates/uv-distribution/src/source/mod.rs
 +++ b/crates/uv-distribution/src/source/mod.rs
-@@ -36,7 +36,10 @@
-     SourceUrl,
+@@ -35,7 +35,10 @@
+     PathSourceUrl, RemoteSource, RequirementSource, RequiresPython, SourceDist, SourceUrl,
  };
  use uv_fs::{Simplified, rename_with_retry, write_atomic};
--use uv_git::{Fetch, GIT_LFS, GitError, GitHttpSettings, GitResolver};
+-use uv_git::{Fetch, GitHttpSettings, GitResolver};
 +use uv_git::{
-+    Fetch, GIT_LFS, GitError, GitHttpSettings, GitResolver,
++    Fetch, GitHttpSettings, GitResolver,
 +    rate_limit::{GITHUB_RATE_LIMIT_STATUS, is_github_rate_limited},
 +};
  use uv_git_types::{GitHubRepository, GitOid, GitUrl};
  use uv_metadata::read_archive_metadata;
  use uv_normalize::PackageName;
-@@ -2618,6 +2621,10 @@
+@@ -2549,6 +2552,10 @@
          resource: &GitDirectorySourceUrl<'_>,
          client: &ManagedClient<'_>,
      ) -> Result<Option<ResolutionMetadata>, Error> {
@@ -41,7 +41,7 @@
          let GitDirectorySourceUrl {
              git, subdirectory, ..
          } = resource;
-@@ -2637,10 +2644,15 @@
+@@ -2568,10 +2575,15 @@
 
          // Fetch the `pyproject.toml` from the resolved commit.
          let url = SafeUrl::parse_relaxed(&format!(
@@ -58,7 +58,7 @@
          debug!("Attempting to fetch `pyproject.toml` from: {url}");
 
          let content = client
-@@ -2648,6 +2660,8 @@
+@@ -2579,6 +2591,8 @@
                  let response = client
                      .uncached_client(git.url())
                      .get(url.clone())
@@ -67,7 +67,7 @@
                      .send()
                      .await?;
 
-@@ -2655,7 +2669,19 @@
+@@ -2586,7 +2600,19 @@
                  if response.status() == StatusCode::NOT_FOUND {
                      return Ok::<Option<String>, Error>(None);
                  }
