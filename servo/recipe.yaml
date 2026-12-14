@@ -1,6 +1,6 @@
 context:
-  version: 0.8.0
-  sha256: dc7b427b3408eb3a4a936f8b6150de56dfdace9b518602a188a71b958c215a89
+  version: 0.9.0
+  sha256: 7a4043d9bc7f7fccc596c321de04673827181aa32f8f8ce7c7a49d9f6badd21a
 
 package:
   name: servo
@@ -12,8 +12,8 @@ source:
   patches:
   - changes.patch
 # https://book.servo.org/building/building-offline.html#prebuilt-spidermonkey-artifacts
-- url: https://github.com/servo/mozjs/releases/download/mozjs-sys-v153.6.0-1/libmozjs-x86_64-pc-windows-msvc.tar.gz
-  sha256: dc327a1aaccdf58e0a90f647d22ff7ea4d61e141dfc0e46dc94dcc0b7f4cc32f
+- url: https://github.com/servo/mozjs/releases/download/mozjs-sys-v153.8.0-1/libmozjs-x86_64-pc-windows-msvc.tar.gz
+  sha256: 6a5ba744d9b7c28dcc4d5491a3f200648d061a06a3c6ac64b9c8de895c5fa4fc
   file_name: libmozjs.tar.gz
 
 build:
@@ -35,7 +35,7 @@ requirements:
   - nasm
   - pkg-config
   - python >=3.14.0
-  - rust >=1.86.0
+  - rust >=1.88.0
   host:
   - glib
   - gst-libav >=1.18.0
