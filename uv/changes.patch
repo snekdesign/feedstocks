@@ -1,6 +1,6 @@
 --- a/.cargo/config.toml
 +++ b/.cargo/config.toml
-@@ -5,5 +5,3 @@
+@@ -9,5 +9,3 @@
  # that shared/dynamic library.
  #
  # See: https://github.com/astral-sh/ruff/issues/11503
@@ -30,7 +30,7 @@
  use uv_git_types::{GitHubRepository, GitOid, GitUrl};
  use uv_metadata::read_archive_metadata;
  use uv_normalize::PackageName;
-@@ -2549,6 +2552,10 @@
+@@ -2361,6 +2364,10 @@
          resource: &GitDirectorySourceUrl<'_>,
          client: &ManagedClient<'_>,
      ) -> Result<Option<ResolutionMetadata>, Error> {
@@ -41,7 +41,7 @@
          let GitDirectorySourceUrl {
              git, subdirectory, ..
          } = resource;
-@@ -2568,10 +2575,15 @@
+@@ -2380,10 +2387,15 @@
 
          // Fetch the `pyproject.toml` from the resolved commit.
          let url = SafeUrl::parse_relaxed(&format!(
@@ -58,7 +58,7 @@
          debug!("Attempting to fetch `pyproject.toml` from: {url}");
 
          let content = client
-@@ -2579,6 +2591,8 @@
+@@ -2391,6 +2403,8 @@
                  let response = client
                      .uncached_client(git.url())
                      .get(url.clone())
@@ -67,7 +67,7 @@
                      .send()
                      .await?;
 
-@@ -2586,7 +2600,19 @@
+@@ -2398,7 +2412,19 @@
                  if response.status() == StatusCode::NOT_FOUND {
                      return Ok::<Option<String>, Error>(None);
                  }

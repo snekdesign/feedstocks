@@ -1,6 +1,6 @@
 context:
-  version: 0.13.14
-  sha256: 4a9527caa40470f663c0ed9a2d47a630e57c4c8d2c98af948e21f523bee53d3f
+  version: 0.14.0
+  sha256: 19b0137ea0cd936d640eb62ea5c1666515bba457eb234f5777e6f5c86b05ca5a
 
 package:
   name: uv
